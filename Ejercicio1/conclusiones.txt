@@ -1,0 +1,40 @@
+CONCLUSIONES - PRUEBA DE CARGA DE LOGIN
+
+1. Objetivo
+
+Se realizó una prueba de carga sobre el servicio de autenticación de Fake Store API utilizando Apache JMeter, con el objetivo de validar el comportamiento del servicio bajo una carga sostenida de aproximadamente 20 transacciones por segundo (TPS) en:
+POST https://fakestoreapi.com/auth/login
+
+La prueba se ejecutó utilizando Apache JMeter y las credenciales de acceso fueron parametrizadas mediante un archivo CSV.
+
+2. Resumen de la prueba
+-El escenario fue configurado para alcanzar al menos 20 transacciones por segundo (TPS).
+-En JMeter, este objetivo se configuró mediante un Constant Throughput Timer con un rendimiento objetivo de 1200 solicitudes por minuto.
+
+3. Validaciones realizadas
+Durante la ejecución de la prueba se verificaron los siguientes criterios:
+- El código de respuesta HTTP debe ser 200.
+- El tiempo de respuesta debe ser menor o igual a 1,5 segundos.
+- El porcentaje de errores debe ser inferior al 3 %.
+
+4. Hallazgos
+Durante la ejecución de la prueba se observó que:
+-El throughput permaneció estable alrededor de las 20 transacciones por segundo durante toda la prueba.
+-El 99.98 % de las solicitudes finalizaron correctamente.
+-Solo una solicitud excedió el tiempo máximo permitido de respuesta.
+-No se observaron incrementos progresivos en los tiempos de respuesta que indiquen degradación del servicio bajo la carga aplicada.
+-El índice APDEX obtenido fue de 0.980, lo que refleja un nivel de satisfacción muy alto y evidencia que la gran mayoría de las solicitudes fueron atendidas dentro del tiempo esperado.
+
+5. Conclusiones
+-Los resultados obtenidos evidencian un comportamiento estable del servicio bajo la carga configurada.
+-El sistema fue capaz de mantener un throughput cercano a las 20 transacciones por segundo durante los cinco minutos de ejecución, cumpliendo el objetivo principal de la prueba.
+-Asimismo, el tiempo promedio de respuesta se mantuvo ampliamente por debajo del límite establecido de 1.5 segundos y la tasa de errores fue prácticamente nula (0.02 %), cumpliendo con el criterio máximo permitido del 3 %.
+-Aunque se registró una única solicitud con un tiempo de respuesta superior al umbral definido (1961 ms), este evento no representa un impacto significativo en el comportamiento general del servicio.
+-En términos generales, el servicio demostró un buen desempeño, estabilidad y capacidad para soportar la carga aplicada.
+
+6. Recomendaciones
+-Ejecutar pruebas con una mayor cantidad de usuarios concurrentes (100, 200 o más) para identificar el punto de saturación del servicio.
+-Incrementar la duración de la prueba (15, 30 o 60 minutos) para evaluar el comportamiento bajo carga sostenida.
+-Monitorear métricas de infraestructura (CPU, memoria, red y base de datos) durante la ejecución, en caso de contar con acceso al servidor.
+-Realizar pruebas de estrés y de capacidad para determinar el límite máximo soportado por el servicio.
+-Analizar las solicitudes que excedan el tiempo máximo permitido para identificar posibles causas de latencia y oportunidades de optimización.
